@@ -1,0 +1,13 @@
+{
+    "name": "Semantic Python + Java",
+    "build": { "dockerfile": "../Dockerfile" },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "qntm.sparql" 
+            ]
+        }
+    },
+    "postCreateCommand": "python --version && java -version"
+}

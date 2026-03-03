@@ -1,0 +1,42 @@
+@prefix : <http://corporate.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://corporate.org/ontology> rdf:type owl:Ontology .
+
+#################################################################
+#    Classes
+#################################################################
+
+:Employee rdf:type owl:Class .
+:Department rdf:type owl:Class .
+:Project rdf:type owl:Class .
+
+# This is our "Target" class for reasoning
+:ProjectParticipant rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :isParticipantOf ;
+        owl:someValuesFrom :Project
+    ] .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+:worksIn rdf:type owl:ObjectProperty ;
+    rdfs:domain :Employee ;
+    rdfs:range :Department .
+
+:manages rdf:type owl:ObjectProperty ;
+    rdfs:domain :Department ;
+    rdfs:range :Project .
+
+# THE REASONING RULE (The Property Chain)
+# logic: If (Employee worksIn Dept) AND (Dept manages Project) 
+#        THEN (Employee isParticipantOf Project)
+:isParticipantOf rdf:type owl:ObjectProperty ;
+    owl:propertyChainAxiom ( :worksIn :manages ) .

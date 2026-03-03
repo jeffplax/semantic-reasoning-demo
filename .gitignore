@@ -1,0 +1,11 @@
+# Python stuff
+__pycache__/
+*.py[cod]
+
+# Database files
+*.db
+
+# Environment files
+.venv/
+env/
+.vscode/
